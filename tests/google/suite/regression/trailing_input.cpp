@@ -62,7 +62,8 @@ TEST(TrailingInput, trailing_whitespace_alone_accepted) {
 }
 
 // Verifies a NUL byte after a complete value is trailing input, not the end of the document.
-// Parser::peek() reports '\0' at the end of the input, so a real NUL byte must not be mistaken for it.
+// Parser::peek() reports '\0' at the end of the input, so a real NUL byte must not be mistaken for
+// it.
 TEST(TrailingInput, trailing_nul_byte_rejected) {
     using namespace std::string_literals;
     EXPECT_THROW(Json::parse("1"s + '\0'), JsonParseError);
