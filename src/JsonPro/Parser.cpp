@@ -127,7 +127,9 @@ void Parser::skipWhitespace() noexcept {
 void Parser::ensureEndOfInput() {
     skipWhitespace();
 
-    if (peek() != '\0') [[unlikely]]
+    // Compare positions, not the sentinel: peek() returns '\0' both at the end of the input and for
+    // a real NUL byte in it, so testing the character let "{}\0garbage" through as a complete value.
+    if (cur_ != end_) [[unlikely]]
         error("unexpected trailing characters after JSON value");
 }
 
