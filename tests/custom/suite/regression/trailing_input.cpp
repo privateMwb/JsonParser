@@ -10,6 +10,7 @@
 // - A stray closing bracket/brace left over after a complete structure
 // - A stray comma after an otherwise-complete value
 // - Trailing non-whitespace garbage after a complete object
+// - A NUL byte after the value, with and without more content behind it
 // - (Control) trailing whitespace alone remains valid
 
 #include <support/framework.h>
@@ -52,6 +53,22 @@ static void trailing_garbage_object_rejected() {
     CHK_THROWS(Json::parse(R"({"a": 1} garbage)"), std::runtime_error);
 }
 
+// Verifies a NUL byte after a complete value is trailing input, not the end of the document.
+// Parser::peek() reports '\\0' at the end of the input, so a real NUL byte must not be mistaken for it.
+static void trailing_nul_byte_rejected() {
+    using namespace std::string_literals;
+    CHK_THROWS(Json::parse("1"s + '\0'), JsonParseError);
+    CHK_THROWS(Json::parse("{}"s + '\0'), JsonParseError);
+    CHK_THROWS(Json::parse("[1]"s + '\0' + '\0'), JsonParseError);
+}
+
+// Verifies content hidden behind a NUL byte is rejected too, rather than silently dropped.
+static void content_after_nul_byte_rejected() {
+    using namespace std::string_literals;
+    CHK_THROWS(Json::parse("{}"s + '\0' + "garbage"s), JsonParseError);
+    CHK_THROWS(Json::parse("1"s + '\0' + " 2"s), JsonParseError);
+}
+
 // Control case: trailing whitespace alone (no extra tokens) remains valid.
 static void trailing_whitespace_accepted() {
     Json j = Json::parse("  {\"a\": 1}  \n\t");
@@ -67,6 +84,8 @@ static void run_tests() {
     RUN(stray_closing_brace_rejected);
     RUN(stray_trailing_comma_rejected);
     RUN(trailing_garbage_object_rejected);
+    RUN(trailing_nul_byte_rejected);
+    RUN(content_after_nul_byte_rejected);
     RUN(trailing_whitespace_accepted);
 }
 

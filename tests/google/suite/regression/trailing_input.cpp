@@ -10,6 +10,7 @@
 // - A stray closing bracket/brace left over after a complete structure
 // - A stray comma after an otherwise-complete value
 // - Trailing non-whitespace garbage after a complete object
+// - A NUL byte after the value, with and without more content behind it
 // - (Control) trailing whitespace alone remains valid
 
 #include <JsonPro/Json.h>
@@ -58,4 +59,20 @@ TEST(TrailingInput, trailing_garbage_after_complete_object_rejected) {
 TEST(TrailingInput, trailing_whitespace_alone_accepted) {
     Json j = Json::parse("  {\"a\": 1}  \n\t");
     EXPECT_EQ(j["a"].asNumber(), 1.0);
+}
+
+// Verifies a NUL byte after a complete value is trailing input, not the end of the document.
+// Parser::peek() reports '\0' at the end of the input, so a real NUL byte must not be mistaken for it.
+TEST(TrailingInput, trailing_nul_byte_rejected) {
+    using namespace std::string_literals;
+    EXPECT_THROW(Json::parse("1"s + '\0'), JsonParseError);
+    EXPECT_THROW(Json::parse("{}"s + '\0'), JsonParseError);
+    EXPECT_THROW(Json::parse("[1]"s + '\0' + '\0'), JsonParseError);
+}
+
+// Verifies content hidden behind a NUL byte is rejected too, rather than silently dropped.
+TEST(TrailingInput, content_after_nul_byte_rejected) {
+    using namespace std::string_literals;
+    EXPECT_THROW(Json::parse("{}"s + '\0' + "garbage"s), JsonParseError);
+    EXPECT_THROW(Json::parse("1"s + '\0' + " 2"s), JsonParseError);
 }
