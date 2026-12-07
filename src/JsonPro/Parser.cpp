@@ -77,9 +77,9 @@ constexpr std::array<std::int8_t, 256> kHexValue = [] {
 //  Section 2 — Constructor
 // ============================================================
 
-Parser::Parser(std::string input)
+Parser::Parser(std::string input, std::size_t maxDepth)
     : input_(std::move(input)), cur_(input_.data()), begin_(input_.data()),
-      end_(input_.data() + input_.size()) {}
+      end_(input_.data() + input_.size()), maxDepth_(maxDepth) {}
 
 // ============================================================
 //  Section 3 — Character Utilities
@@ -384,7 +384,7 @@ Json Parser::parseArray() {
     if (get() != '[') [[unlikely]]
         error("expected '['");
 
-    if (++depth_ > kMaxDepth) [[unlikely]]
+    if (++depth_ > maxDepth_) [[unlikely]]
         error("maximum nesting depth exceeded");
 
     Json::ArrayType arr;
@@ -425,7 +425,7 @@ Json Parser::parseObject() {
     if (get() != '{') [[unlikely]]
         error("expected '{'");
 
-    if (++depth_ > kMaxDepth) [[unlikely]]
+    if (++depth_ > maxDepth_) [[unlikely]]
         error("maximum nesting depth exceeded");
 
     Json::ObjectType obj;

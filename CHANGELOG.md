@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- Nothing yet.
+- The nesting-depth limit is now a parameter. `Json::parse(text, maxDepth)`, `Json::parseOwned(text, maxDepth)` and `Parser(input, maxDepth)` take the deepest nesting of arrays and objects to accept (`0` accepts only scalars). It defaults to the new public constant `Json::kDefaultMaxDepth` (512), so existing calls behave exactly as before. Raising it above the default trades call-stack space for depth: the parser recurses once per level, so check the stack of the thread that parses.
 
 ## [1.0.0]
 

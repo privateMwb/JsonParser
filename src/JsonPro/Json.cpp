@@ -173,13 +173,13 @@ Json& Json::operator=(Json&& other) noexcept {
 //  Section 3 — Parsing
 // ============================================================
 
-Json Json::parse(std::string_view text) {
-    Parser parser{std::string(text)};
+Json Json::parse(std::string_view text, std::size_t maxDepth) {
+    Parser parser{std::string(text), maxDepth};
     return parser.parse();
 }
 
-Json Json::parseOwned(std::string text) {
-    Parser parser{std::move(text)};
+Json Json::parseOwned(std::string text, std::size_t maxDepth) {
+    Parser parser{std::move(text), maxDepth};
     return parser.parse();
 }
 

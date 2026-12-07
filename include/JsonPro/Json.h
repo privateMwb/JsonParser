@@ -100,24 +100,44 @@ class Json {
     // -------------------------------------------------------------------
 
     /**
+     * @brief The nesting depth `parse()` and `parseOwned()` accept unless
+     * told otherwise: 512 levels of arrays and objects.
+     * @details The parser recurses once per level, so this bounds the real
+     * call stack, not just a counter. Raise it only after checking the stack
+     * of the thread that parses: a limit above what the stack can hold turns
+     * a hostile document back into a stack overflow, which is the thing the
+     * limit exists to prevent. Lower it to reject deep documents earlier.
+     */
+    static constexpr std::size_t kDefaultMaxDepth = 512;
+
+    /**
      * @brief Parses `text` as a complete JSON document.
      * @param text JSON source. Copied internally, since the parser needs a
      * stable, owned buffer to hold onto for the duration of the parse.
+     * @param maxDepth Deepest nesting of arrays and objects to accept. A
+     * document nested more deeply than this is rejected with a
+     * `JsonParseError` instead of being parsed; `0` accepts only scalars.
+     * Defaults to `kDefaultMaxDepth`. See `kDefaultMaxDepth` for what raising
+     * it costs.
      * @return The parsed value.
-     * @throws JsonParseError if `text` is not valid JSON per RFC 8259.
+     * @throws JsonParseError if `text` is not valid JSON per RFC 8259, or is
+     * nested more deeply than `maxDepth`.
      * @details If you already own a `std::string` and don't need it
      * afterward, prefer `parseOwned()` to avoid this copy.
      */
-    [[nodiscard]] static Json parse(std::string_view text);
+    [[nodiscard]] static Json parse(std::string_view text, std::size_t maxDepth = kDefaultMaxDepth);
 
     /**
      * @brief Parses `text` as a complete JSON document, taking ownership of
      * the buffer instead of copying it.
      * @param text JSON source, moved from.
+     * @param maxDepth Deepest nesting of arrays and objects to accept; see
+     * `parse()`.
      * @return The parsed value.
-     * @throws JsonParseError if `text` is not valid JSON per RFC 8259.
+     * @throws JsonParseError if `text` is not valid JSON per RFC 8259, or is
+     * nested more deeply than `maxDepth`.
      */
-    [[nodiscard]] static Json parseOwned(std::string text);
+    [[nodiscard]] static Json parseOwned(std::string text, std::size_t maxDepth = kDefaultMaxDepth);
 
     // -------------------------------------------------------------------
     // Type inspection
