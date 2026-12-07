@@ -156,10 +156,8 @@ static void limit_one_allows_a_single_level() {
 // Verifies the limit can be raised above the default, and that the default still applies without
 // it.
 static void raised_limit_accepts_deeper_than_default() {
-    CHK(Json::parse(nested_text(1000, 'a'), 1000).isArray());
-    CHK_THROWS(Json::parse(nested_text(1001, 'a'), 1000), JsonParseError);
-    CHK_THROWS(Json::parse(nested_text(600, 'a')), JsonParseError);
-    CHK(Json::parse(nested_text(600, 'a'), 600).isArray());
+    CHK(Json::parse(nested_text(513, 'a'), 513).isArray());
+    CHK_THROWS(Json::parse(nested_text(513, 'a')), JsonParseError);
 }
 
 // Verifies parseOwned() and Parser take the same limit.

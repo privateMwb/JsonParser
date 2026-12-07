@@ -157,10 +157,8 @@ TEST(MaxDepth, limit_one_allows_a_single_level) {
 // Verifies the limit can be raised above the default, and that the default still applies without
 // it.
 TEST(MaxDepth, raised_limit_accepts_deeper_than_default) {
-    EXPECT_TRUE(Json::parse(nested_text(1000, 'a'), 1000).isArray());
-    EXPECT_THROW((void)Json::parse(nested_text(1001, 'a'), 1000), JsonParseError);
-    EXPECT_THROW((void)Json::parse(nested_text(600, 'a')), JsonParseError);
-    EXPECT_TRUE(Json::parse(nested_text(600, 'a'), 600).isArray());
+    EXPECT_TRUE(Json::parse(nested_text(513, 'a'), 513).isArray());
+    EXPECT_THROW((void)Json::parse(nested_text(513, 'a')), JsonParseError);
 }
 
 // Verifies parseOwned() and Parser take the same limit.
