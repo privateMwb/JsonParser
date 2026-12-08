@@ -43,7 +43,7 @@ TEST(NestedNavigation, ChainedAtBoundsCheckedNavigation) {
     Json j = Json::parse(R"({"matrix": [[1, 2], [3, 4]]})");
 
     EXPECT_EQ(j.at("matrix").at(1).at(0).asNumber(), 3.0);
-    EXPECT_THROW(j.at("matrix").at(5), std::runtime_error);
+    EXPECT_THROW((void)j.at("matrix").at(5), std::runtime_error);
 }
 
 // Verifies navigation through a const-qualified parsed document.
@@ -52,7 +52,7 @@ TEST(NestedNavigation, ConstNavigationThroughParsedDocument) {
 
     EXPECT_EQ(j["config"]["enabled"].asBool(), true);
     EXPECT_EQ(j["config"]["limits"][2].asNumber(), 3.0);
-    EXPECT_THROW(j["config"]["missing"], std::runtime_error);
+    EXPECT_THROW((void)j["config"]["missing"], std::runtime_error);
 }
 
 // Verifies contains() can gate conditional navigation so a missing key

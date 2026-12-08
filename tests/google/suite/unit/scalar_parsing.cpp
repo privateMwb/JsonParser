@@ -27,9 +27,9 @@ TEST(ScalarParsing, parses_bool_literals) {
 
 // Verifies a malformed literal (e.g. "nul", "tru") throws.
 TEST(ScalarParsing, malformed_literal_throws) {
-    EXPECT_THROW(Json::parse("nul"), std::runtime_error);
-    EXPECT_THROW(Json::parse("tru"), std::runtime_error);
-    EXPECT_THROW(Json::parse("flse"), std::runtime_error);
+    EXPECT_THROW((void)Json::parse("nul"), std::runtime_error);
+    EXPECT_THROW((void)Json::parse("tru"), std::runtime_error);
+    EXPECT_THROW((void)Json::parse("flse"), std::runtime_error);
 }
 
 // Verifies a plain non-negative integer parses correctly.
@@ -64,24 +64,24 @@ TEST(ScalarParsing, parses_exponent_forms) {
 
 // Verifies a leading zero followed by more digits is rejected (e.g. "01").
 TEST(ScalarParsing, leading_zero_rejected) {
-    EXPECT_THROW(Json::parse("01"), std::runtime_error);
-    EXPECT_THROW(Json::parse("-01"), std::runtime_error);
+    EXPECT_THROW((void)Json::parse("01"), std::runtime_error);
+    EXPECT_THROW((void)Json::parse("-01"), std::runtime_error);
 }
 
 // Verifies a bare '-' with no following digit is rejected.
 TEST(ScalarParsing, missing_digit_after_minus_rejected) {
-    EXPECT_THROW(Json::parse("-"), std::runtime_error);
+    EXPECT_THROW((void)Json::parse("-"), std::runtime_error);
 }
 
 // Verifies a trailing decimal point with no following digit is rejected.
 TEST(ScalarParsing, missing_digit_after_decimal_point_rejected) {
-    EXPECT_THROW(Json::parse("1."), std::runtime_error);
+    EXPECT_THROW((void)Json::parse("1."), std::runtime_error);
 }
 
 // Verifies an exponent with no digits is rejected.
 TEST(ScalarParsing, missing_digit_in_exponent_rejected) {
-    EXPECT_THROW(Json::parse("1e"), std::runtime_error);
-    EXPECT_THROW(Json::parse("1e+"), std::runtime_error);
+    EXPECT_THROW((void)Json::parse("1e"), std::runtime_error);
+    EXPECT_THROW((void)Json::parse("1e+"), std::runtime_error);
 }
 
 // Verifies surrounding whitespace around a top-level scalar is skipped.
@@ -91,12 +91,12 @@ TEST(ScalarParsing, skips_surrounding_whitespace) {
 
 // Verifies unexpected trailing characters after a valid value are rejected.
 TEST(ScalarParsing, trailing_characters_rejected) {
-    EXPECT_THROW(Json::parse("42 extra"), std::runtime_error);
-    EXPECT_THROW(Json::parse("true false"), std::runtime_error);
+    EXPECT_THROW((void)Json::parse("42 extra"), std::runtime_error);
+    EXPECT_THROW((void)Json::parse("true false"), std::runtime_error);
 }
 
 // Verifies an empty input is rejected.
 TEST(ScalarParsing, empty_input_rejected) {
-    EXPECT_THROW(Json::parse(""), std::runtime_error);
-    EXPECT_THROW(Json::parse("   "), std::runtime_error);
+    EXPECT_THROW((void)Json::parse(""), std::runtime_error);
+    EXPECT_THROW((void)Json::parse("   "), std::runtime_error);
 }

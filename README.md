@@ -184,6 +184,15 @@ try {
 }
 ```
 
+The nesting-depth limit defaults to `Json::kDefaultMaxDepth` (512) and can be set per call. A document nested more deeply is rejected with a `JsonParseError`, not parsed:
+
+```cpp
+JsonPro::Json small = JsonPro::Json::parse(text, 16);    // reject anything nested deeper than 16 levels
+JsonPro::Json scalars = JsonPro::Json::parse("42", 0);   // 0: arrays and objects are not accepted at all
+```
+
+The parser recurses once per level, so the limit bounds the real call stack. Raise it above the default only after checking the stack of the thread that parses.
+
 <div align="right"><a href="#-table-of-contents"><img src=".github/assets/back-to-top.svg" alt="Back to top" height="28"></a></div>
 
 ## <a id="project-structure"></a>🗂️ Project Structure

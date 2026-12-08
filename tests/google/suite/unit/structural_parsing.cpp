@@ -75,32 +75,32 @@ TEST(StructuralParsing, tolerates_whitespace_around_tokens) {
 
 // Verifies a trailing comma in an array is rejected.
 TEST(StructuralParsing, trailing_comma_in_array_rejected) {
-    EXPECT_THROW(Json::parse("[1, 2, ]"), std::runtime_error);
+    EXPECT_THROW((void)Json::parse("[1, 2, ]"), std::runtime_error);
 }
 
 // Verifies a trailing comma in an object is rejected.
 TEST(StructuralParsing, trailing_comma_in_object_rejected) {
-    EXPECT_THROW(Json::parse(R"({"a": 1, })"), std::runtime_error);
+    EXPECT_THROW((void)Json::parse(R"({"a": 1, })"), std::runtime_error);
 }
 
 // Verifies a missing comma between array elements is rejected.
 TEST(StructuralParsing, missing_comma_in_array_rejected) {
-    EXPECT_THROW(Json::parse("[1 2]"), std::runtime_error);
+    EXPECT_THROW((void)Json::parse("[1 2]"), std::runtime_error);
 }
 
 // Verifies a missing comma between object members is rejected.
 TEST(StructuralParsing, missing_comma_in_object_rejected) {
-    EXPECT_THROW(Json::parse(R"({"a": 1 "b": 2})"), std::runtime_error);
+    EXPECT_THROW((void)Json::parse(R"({"a": 1 "b": 2})"), std::runtime_error);
 }
 
 // Verifies a missing colon after an object key is rejected.
 TEST(StructuralParsing, missing_colon_in_object_rejected) {
-    EXPECT_THROW(Json::parse(R"({"a" 1})"), std::runtime_error);
+    EXPECT_THROW((void)Json::parse(R"({"a" 1})"), std::runtime_error);
 }
 
 // Verifies a non-string object key is rejected.
 TEST(StructuralParsing, non_string_key_rejected) {
-    EXPECT_THROW(Json::parse("{1: 2}"), std::runtime_error);
+    EXPECT_THROW((void)Json::parse("{1: 2}"), std::runtime_error);
 }
 
 // Verifies that when a key is repeated, the last value wins.
@@ -112,12 +112,12 @@ TEST(StructuralParsing, duplicate_keys_last_value_wins) {
 
 // Verifies an unterminated array (missing ']') is rejected.
 TEST(StructuralParsing, unterminated_array_rejected) {
-    EXPECT_THROW(Json::parse("[1, 2"), std::runtime_error);
+    EXPECT_THROW((void)Json::parse("[1, 2"), std::runtime_error);
 }
 
 // Verifies an unterminated object (missing '}') is rejected.
 TEST(StructuralParsing, unterminated_object_rejected) {
-    EXPECT_THROW(Json::parse(R"({"a": 1)"), std::runtime_error);
+    EXPECT_THROW((void)Json::parse(R"({"a": 1)"), std::runtime_error);
 }
 
 // Verifies nesting exactly at the maximum depth is accepted.
@@ -138,5 +138,5 @@ TEST(StructuralParsing, nesting_beyond_max_depth_rejected) {
     std::string json(static_cast<std::size_t>(kDepth), '[');
     json.append(static_cast<std::size_t>(kDepth), ']');
 
-    EXPECT_THROW(Json::parse(json), std::runtime_error);
+    EXPECT_THROW((void)Json::parse(json), std::runtime_error);
 }

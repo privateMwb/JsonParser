@@ -26,20 +26,20 @@ TEST(LeadingZeros, bare_zero_and_negative_zero_accepted) {
 
 // Verifies "00" (zero directly followed by another digit) is rejected.
 TEST(LeadingZeros, double_zero_rejected) {
-    EXPECT_THROW(Json::parse("00"), std::runtime_error);
-    EXPECT_THROW(Json::parse("-00"), std::runtime_error);
+    EXPECT_THROW((void)Json::parse("00"), std::runtime_error);
+    EXPECT_THROW((void)Json::parse("-00"), std::runtime_error);
 }
 
 // Verifies three or more leading zeros are rejected.
 TEST(LeadingZeros, triple_zero_rejected) {
-    EXPECT_THROW(Json::parse("000"), std::runtime_error);
+    EXPECT_THROW((void)Json::parse("000"), std::runtime_error);
 }
 
 // Verifies a leading zero followed by non-zero digits is rejected.
 TEST(LeadingZeros, zero_then_digits_rejected) {
-    EXPECT_THROW(Json::parse("01"), std::runtime_error);
-    EXPECT_THROW(Json::parse("010"), std::runtime_error);
-    EXPECT_THROW(Json::parse("0123"), std::runtime_error);
+    EXPECT_THROW((void)Json::parse("01"), std::runtime_error);
+    EXPECT_THROW((void)Json::parse("010"), std::runtime_error);
+    EXPECT_THROW((void)Json::parse("0123"), std::runtime_error);
 }
 
 // Verifies a single leading zero immediately followed by a decimal point is valid.

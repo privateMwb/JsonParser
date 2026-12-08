@@ -19,7 +19,7 @@ using namespace JsonPro;
 TEST(ExceptionSafety, FailedAsBoolDoesNotModifyValue) {
     Json j(3.14);
 
-    EXPECT_THROW(j.asBool(), std::runtime_error);
+    EXPECT_THROW((void)j.asBool(), std::runtime_error);
 
     EXPECT_EQ(j.isNumber(), true);
     EXPECT_EQ(j.asNumber(), 3.14);
@@ -29,7 +29,7 @@ TEST(ExceptionSafety, FailedAsBoolDoesNotModifyValue) {
 TEST(ExceptionSafety, FailedAsStringDoesNotModifyValue) {
     Json j(Json::ArrayType{Json(1), Json(2)});
 
-    EXPECT_THROW(j.asString(), std::runtime_error);
+    EXPECT_THROW((void)j.asString(), std::runtime_error);
 
     EXPECT_EQ(j.isArray(), true);
     EXPECT_EQ(j.size(), 2);
@@ -39,7 +39,7 @@ TEST(ExceptionSafety, FailedAsStringDoesNotModifyValue) {
 TEST(ExceptionSafety, FailedArrayAtOutOfRangeLeavesContainerUnchanged) {
     Json j(Json::ArrayType{Json(1), Json(2), Json(3)});
 
-    EXPECT_THROW(j.at(99), std::runtime_error);
+    EXPECT_THROW((void)j.at(99), std::runtime_error);
 
     EXPECT_EQ(j.size(), 3);
     EXPECT_EQ(j[1].asNumber(), 2.0);
@@ -53,7 +53,7 @@ TEST(ExceptionSafety, FailedObjectAtMissingKeyLeavesContainerUnchanged) {
 
     Json j(std::move(obj));
 
-    EXPECT_THROW(j.at("absent"), std::runtime_error);
+    EXPECT_THROW((void)j.at("absent"), std::runtime_error);
 
     EXPECT_EQ(j.size(), 1);
     EXPECT_EQ(j.contains("absent"), false);

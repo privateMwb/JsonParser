@@ -50,10 +50,11 @@ class Parser {
     // Caps nested array/object recursion to avoid stack overflow on
     // malicious or malformed deeply-nested input. parseValue() recurses
     // through parseArray()/parseObject(), so this bounds real call-stack
-    // depth, not just a logical counter — tune against the target
-    // platform's stack size if this library runs on threads with small
-    // stacks (e.g. some mobile/embedded configurations).
-    static constexpr std::size_t kMaxDepth = 512;
+    // depth, not just a logical counter. The caller chooses it (default
+    // Json::kDefaultMaxDepth): tune it against the target platform's stack
+    // size if this library runs on threads with small stacks (e.g. some
+    // mobile/embedded configurations).
+    std::size_t maxDepth_;
 
     [[nodiscard]] unsigned char peek() const noexcept;
     [[nodiscard]] unsigned char get() noexcept;
@@ -86,8 +87,10 @@ class Parser {
     /**
      * @brief Constructs a parser that owns `input`.
      * @param input JSON source text, moved in.
+     * @param maxDepth Deepest nesting of arrays and objects to accept; a
+     * document nested more deeply is rejected with a `JsonParseError`.
      */
-    explicit Parser(std::string input);
+    explicit Parser(std::string input, std::size_t maxDepth = Json::kDefaultMaxDepth);
 
     /**
      * @brief Parses the entire buffer as one JSON document.

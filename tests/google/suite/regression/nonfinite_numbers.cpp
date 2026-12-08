@@ -29,7 +29,7 @@ using namespace JsonPro;
 // Verifies dump() throws for a NaN value.
 TEST(NonfiniteNumbers, dump_throws_for_nan) {
     Json j(std::numeric_limits<double>::quiet_NaN());
-    EXPECT_THROW(j.dump(), std::runtime_error);
+    EXPECT_THROW((void)j.dump(), std::runtime_error);
 }
 
 // Verifies dump() throws for positive and negative Infinity.
@@ -37,14 +37,14 @@ TEST(NonfiniteNumbers, dump_throws_for_infinity) {
     Json positive(std::numeric_limits<double>::infinity());
     Json negative(-std::numeric_limits<double>::infinity());
 
-    EXPECT_THROW(positive.dump(), std::runtime_error);
-    EXPECT_THROW(negative.dump(), std::runtime_error);
+    EXPECT_THROW((void)positive.dump(), std::runtime_error);
+    EXPECT_THROW((void)negative.dump(), std::runtime_error);
 }
 
 // Verifies dump(indent) throws identically to the no-argument overload.
 TEST(NonfiniteNumbers, dump_with_indent_throws_for_non_finite) {
     Json j(std::numeric_limits<double>::quiet_NaN());
-    EXPECT_THROW(j.dump(4), std::runtime_error);
+    EXPECT_THROW((void)j.dump(4), std::runtime_error);
 }
 
 // Verifies dump(ostream&) throws identically to the string-returning overload.
@@ -59,7 +59,7 @@ TEST(NonfiniteNumbers, dump_to_stream_throws_for_non_finite) {
 // enclosing array is serialized.
 TEST(NonfiniteNumbers, nested_non_finite_value_in_array_throws) {
     Json j(Json::ArrayType{Json(1), Json(std::numeric_limits<double>::quiet_NaN()), Json(3)});
-    EXPECT_THROW(j.dump(), std::runtime_error);
+    EXPECT_THROW((void)j.dump(), std::runtime_error);
 }
 
 // Verifies a non-finite value nested inside an object still throws when the
@@ -69,7 +69,7 @@ TEST(NonfiniteNumbers, nested_non_finite_value_in_object_throws) {
     obj.emplace("value", Json(-std::numeric_limits<double>::infinity()));
 
     Json j(std::move(obj));
-    EXPECT_THROW(j.dump(), std::runtime_error);
+    EXPECT_THROW((void)j.dump(), std::runtime_error);
 }
 
 // Verifies construction and numeric access work normally for non-finite
