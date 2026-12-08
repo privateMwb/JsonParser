@@ -33,7 +33,7 @@ TEST(Navigation, array_index_operator_const) {
 // Verifies operator[](size_t) throws on a non-array value.
 TEST(Navigation, array_index_operator_throws_on_wrong_type) {
     Json j(1.0);
-    EXPECT_THROW(j[0], std::runtime_error);
+    EXPECT_THROW((void)j[0], std::runtime_error);
 }
 
 // Verifies mutable operator[](key) reads and writes object values,
@@ -63,7 +63,7 @@ TEST(Navigation, object_index_operator_const) {
 // Verifies operator[](key) throws on a non-object value.
 TEST(Navigation, object_index_operator_throws_on_wrong_type) {
     Json j("not an object");
-    EXPECT_THROW(j["k"], std::runtime_error);
+    EXPECT_THROW((void)j["k"], std::runtime_error);
 }
 
 // Verifies at(size_t) returns the correct element within bounds.
@@ -75,13 +75,13 @@ TEST(Navigation, array_at_in_bounds) {
 // Verifies at(size_t) throws std::runtime_error (JsonOutOfRange) past the end.
 TEST(Navigation, array_at_out_of_range) {
     Json j(Json::ArrayType{Json(1)});
-    EXPECT_THROW(j.at(5), std::runtime_error);
+    EXPECT_THROW((void)j.at(5), std::runtime_error);
 }
 
 // Verifies at(size_t) throws std::runtime_error on a non-array value.
 TEST(Navigation, array_at_throws_on_wrong_type) {
     Json j(true);
-    EXPECT_THROW(j.at(std::size_t{0}), std::runtime_error);
+    EXPECT_THROW((void)j.at(std::size_t{0}), std::runtime_error);
 }
 
 // Verifies at(key) returns the correct value for an existing key.
@@ -99,24 +99,24 @@ TEST(Navigation, object_at_missing_key) {
     obj.emplace("present", Json(1));
 
     Json j(std::move(obj));
-    EXPECT_THROW(j.at("absent"), std::runtime_error);
+    EXPECT_THROW((void)j.at("absent"), std::runtime_error);
 }
 
 // Verifies at(key) throws std::runtime_error on a non-object value.
 TEST(Navigation, object_at_throws_on_wrong_type) {
     Json j(Json::ArrayType{});
-    EXPECT_THROW(j.at(std::string{"k"}), std::runtime_error);
+    EXPECT_THROW((void)j.at(std::string{"k"}), std::runtime_error);
 }
 
 // Verifies const-qualified at() overloads behave identically.
 TEST(Navigation, const_at_overloads) {
     const Json arr(Json::ArrayType{Json(1), Json(2)});
     EXPECT_EQ(arr.at(0).asNumber(), 1.0);
-    EXPECT_THROW(arr.at(9), std::runtime_error);
+    EXPECT_THROW((void)arr.at(9), std::runtime_error);
 
     Json::ObjectType obj;
     obj.emplace("k", Json(7));
     const Json object(std::move(obj));
     EXPECT_EQ(object.at("k").asNumber(), 7.0);
-    EXPECT_THROW(object.at("missing"), std::runtime_error);
+    EXPECT_THROW((void)object.at("missing"), std::runtime_error);
 }

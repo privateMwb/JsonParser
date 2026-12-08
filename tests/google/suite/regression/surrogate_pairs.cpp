@@ -96,10 +96,10 @@ TEST(SurrogatePairs, codepoint_just_above_surrogate_range) {
 // Verifies a high surrogate immediately followed by a second high surrogate
 // (instead of a low surrogate) is rejected.
 TEST(SurrogatePairs, high_surrogate_followed_by_another_high_surrogate_rejected) {
-    EXPECT_THROW(Json::parse(R"("\uD800\uD800")"), std::runtime_error);
+    EXPECT_THROW((void)Json::parse(R"("\uD800\uD800")"), std::runtime_error);
 }
 
 // Verifies a high surrogate followed by an escape that isn't \u at all is rejected.
 TEST(SurrogatePairs, high_surrogate_followed_by_non_unicode_escape_rejected) {
-    EXPECT_THROW(Json::parse(R"("\uD83D\n")"), std::runtime_error);
+    EXPECT_THROW((void)Json::parse(R"("\uD83D\n")"), std::runtime_error);
 }

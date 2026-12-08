@@ -44,7 +44,7 @@ TEST(MaxDepth, array_nesting_beyond_max_depth_rejected) {
     std::string json(static_cast<std::size_t>(depth), '[');
     json.append(static_cast<std::size_t>(depth), ']');
 
-    EXPECT_THROW(Json::parse(json), std::runtime_error);
+    EXPECT_THROW((void)Json::parse(json), std::runtime_error);
 }
 
 // Verifies object nesting exactly at the maximum depth is accepted.
@@ -71,7 +71,7 @@ TEST(MaxDepth, object_nesting_beyond_max_depth_rejected) {
     for (int i = 0; i < depth; ++i)
         json += '}';
 
-    EXPECT_THROW(Json::parse(json), std::runtime_error);
+    EXPECT_THROW((void)Json::parse(json), std::runtime_error);
 }
 
 // Verifies mixed alternating array/object nesting is bounded by the same
@@ -86,7 +86,7 @@ TEST(MaxDepth, mixed_alternating_nesting_bounded) {
     for (int i = depth - 1; i >= 0; --i)
         json += (i % 2 == 0) ? "]" : "}";
 
-    EXPECT_THROW(Json::parse(json), std::runtime_error);
+    EXPECT_THROW((void)Json::parse(json), std::runtime_error);
 }
 
 // Verifies a wide array with many thousands of siblings at a shallow depth

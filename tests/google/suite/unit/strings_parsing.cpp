@@ -70,42 +70,42 @@ TEST(StringsParsing, parses_surrogate_pair) {
 
 // Verifies a high surrogate not followed by \u<low> is rejected.
 TEST(StringsParsing, high_surrogate_without_low_rejected) {
-    EXPECT_THROW(Json::parse(R"("\uD83D")"), std::runtime_error);
-    EXPECT_THROW(Json::parse(R"("\uD83Dxxxx")"), std::runtime_error);
+    EXPECT_THROW((void)Json::parse(R"("\uD83D")"), std::runtime_error);
+    EXPECT_THROW((void)Json::parse(R"("\uD83Dxxxx")"), std::runtime_error);
 }
 
 // Verifies a high surrogate followed by an invalid low surrogate is rejected.
 TEST(StringsParsing, invalid_low_surrogate_rejected) {
-    EXPECT_THROW(Json::parse(R"("\uD83D\u0041")"), std::runtime_error);
+    EXPECT_THROW((void)Json::parse(R"("\uD83D\u0041")"), std::runtime_error);
 }
 
 // Verifies an unpaired low surrogate (with no preceding high surrogate) is rejected.
 TEST(StringsParsing, unpaired_low_surrogate_rejected) {
-    EXPECT_THROW(Json::parse(R"("\uDE00")"), std::runtime_error);
+    EXPECT_THROW((void)Json::parse(R"("\uDE00")"), std::runtime_error);
 }
 
 // Verifies an unrecognized escape character is rejected.
 TEST(StringsParsing, invalid_escape_character_rejected) {
-    EXPECT_THROW(Json::parse(R"("\q")"), std::runtime_error);
+    EXPECT_THROW((void)Json::parse(R"("\q")"), std::runtime_error);
 }
 
 // Verifies a \u escape with non-hex digits is rejected.
 TEST(StringsParsing, invalid_hex_digit_rejected) {
-    EXPECT_THROW(Json::parse(R"("\u12zz")"), std::runtime_error);
+    EXPECT_THROW((void)Json::parse(R"("\u12zz")"), std::runtime_error);
 }
 
 // Verifies a raw, unescaped control character inside a string is rejected.
 TEST(StringsParsing, unescaped_control_character_rejected) {
     std::string input = "\"a\tb\""; // literal tab byte inside quotes
-    EXPECT_THROW(Json::parse(input), std::runtime_error);
+    EXPECT_THROW((void)Json::parse(input), std::runtime_error);
 }
 
 // Verifies an unterminated string (missing closing quote) is rejected.
 TEST(StringsParsing, unterminated_string_rejected) {
-    EXPECT_THROW(Json::parse("\"unterminated"), std::runtime_error);
+    EXPECT_THROW((void)Json::parse("\"unterminated"), std::runtime_error);
 }
 
 // Verifies an unterminated escape sequence at end of input is rejected.
 TEST(StringsParsing, unterminated_escape_rejected) {
-    EXPECT_THROW(Json::parse("\"abc\\"), std::runtime_error);
+    EXPECT_THROW((void)Json::parse("\"abc\\"), std::runtime_error);
 }

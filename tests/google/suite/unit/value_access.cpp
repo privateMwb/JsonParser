@@ -68,37 +68,37 @@ TEST(ValueAccess, as_object_const_reference) {
 // Verifies asBool() throws when the value is not a Bool.
 TEST(ValueAccess, as_bool_throws_on_wrong_type) {
     Json j(1.0);
-    EXPECT_THROW(j.asBool(), std::runtime_error);
+    EXPECT_THROW((void)j.asBool(), std::runtime_error);
 }
 
 // Verifies asNumber() throws when the value is not a Number.
 TEST(ValueAccess, as_number_throws_on_wrong_type) {
     Json j("not a number");
-    EXPECT_THROW(j.asNumber(), std::runtime_error);
+    EXPECT_THROW((void)j.asNumber(), std::runtime_error);
 }
 
 // Verifies asString() throws when the value is not a String.
 TEST(ValueAccess, as_string_throws_on_wrong_type) {
     Json j(true);
-    EXPECT_THROW(j.asString(), std::runtime_error);
+    EXPECT_THROW((void)j.asString(), std::runtime_error);
 }
 
 // Verifies asArray() throws when the value is not an Array.
 TEST(ValueAccess, as_array_throws_on_wrong_type) {
     Json j(1.0);
-    EXPECT_THROW(j.asArray(), std::runtime_error);
+    EXPECT_THROW((void)j.asArray(), std::runtime_error);
 }
 
 // Verifies asObject() throws when the value is not an Object.
 TEST(ValueAccess, as_object_throws_on_wrong_type) {
     Json j(Json::ArrayType{});
-    EXPECT_THROW(j.asObject(), std::runtime_error);
+    EXPECT_THROW((void)j.asObject(), std::runtime_error);
 }
 
 // Verifies const-qualified accessors also throw on wrong type.
 TEST(ValueAccess, const_accessors_throw_on_wrong_type) {
     const Json j(nullptr);
-    EXPECT_THROW(j.asString(), std::runtime_error);
-    EXPECT_THROW(j.asArray(), std::runtime_error);
-    EXPECT_THROW(j.asObject(), std::runtime_error);
+    EXPECT_THROW((void)j.asString(), std::runtime_error);
+    EXPECT_THROW((void)j.asArray(), std::runtime_error);
+    EXPECT_THROW((void)j.asObject(), std::runtime_error);
 }
